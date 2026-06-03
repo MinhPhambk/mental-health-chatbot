@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Công cụ{% endblock %}
+
+{% block content %}
+<div class="view active">
+  <div class="view-header">
+    <div>
+      <h1 class="view-title">Công cụ thực hành</h1>
+      <p class="view-subtitle">Các bài tập có thể thực hành ngay, dùng khi cảm thấy quá tải hoặc lo âu.</p>
+    </div>
+  </div>
+  <div class="view-body">
+    <div id="toolHome">
+      <div class="tool-grid">
+        <div class="tool-card" data-tool="breath478">
+          <div class="tool-icon">🌬️</div>
+          <div class="tool-title">Thở 4–7–8</div>
+          <p class="tool-desc">Kỹ thuật thở thư giãn, làm dịu hệ thần kinh trong vài phút.</p>
+        </div>
+        <div class="tool-card" data-tool="boxbreath">
+          <div class="tool-icon">⬛</div>
+          <div class="tool-title">Thở hình hộp</div>
+          <p class="tool-desc">4–4–4–4. Phổ biến trong huấn luyện tâm lý quân đội, giúp tập trung.</p>
+        </div>
+        <div class="tool-card" data-tool="grounding">
+          <div class="tool-icon">🌱</div>
+          <div class="tool-title">Bài tập 5-4-3-2-1</div>
+          <p class="tool-desc">Kéo bạn về hiện tại bằng 5 giác quan — hữu hiệu khi lo âu cấp tính.</p>
+        </div>
+        <div class="tool-card" data-tool="cbt">
+          <div class="tool-icon">📝</div>
+          <div class="tool-title">Ghi chép suy nghĩ (CBT)</div>
+          <p class="tool-desc">Phân tích và cân bằng lại một suy nghĩ tiêu cực đang khiến bạn khó chịu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toolRunner" class="hidden"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/tools.js') }}"></script>
+{% endblock %}

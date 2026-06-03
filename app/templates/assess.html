@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Đánh giá{% endblock %}
+
+{% block content %}
+<div class="view active">
+  <div class="view-header">
+    <div>
+      <h1 class="view-title">Bài đánh giá sàng lọc</h1>
+      <p class="view-subtitle">Các thang đo chuẩn quốc tế giúp bạn hiểu thêm về tình trạng tinh thần của mình.</p>
+    </div>
+  </div>
+  <div class="view-body">
+    <div id="assessHome">
+      <div class="banner">
+        <span class="banner-icon">ℹ️</span>
+        <div class="banner-text">
+          Đây là <strong>công cụ sàng lọc</strong>, không phải chẩn đoán. Kết quả chỉ mang
+          tính tham khảo — chỉ chuyên gia tâm lý hoặc bác sĩ mới có thể chẩn đoán chính xác.
+        </div>
+      </div>
+
+      <div class="assess-grid">
+        <div class="assess-card" data-test="phq9">
+          <div class="assess-card-code">PHQ-9</div>
+          <div class="assess-card-title">Sàng lọc trầm cảm</div>
+          <p class="assess-card-desc">
+            Bài đánh giá 9 câu phổ biến nhất thế giới về dấu hiệu trầm cảm trong 2 tuần gần đây.
+          </p>
+          <div class="assess-card-meta">
+            <span class="tag">9 câu</span><span class="tag">~3 phút</span>
+          </div>
+        </div>
+        <div class="assess-card" data-test="gad7">
+          <div class="assess-card-code">GAD-7</div>
+          <div class="assess-card-title">Sàng lọc lo âu</div>
+          <p class="assess-card-desc">
+            Bài đánh giá 7 câu về mức độ lo âu, hồi hộp, căng thẳng trong 2 tuần gần đây.
+          </p>
+          <div class="assess-card-meta">
+            <span class="tag">7 câu</span><span class="tag">~2 phút</span>
+          </div>
+        </div>
+        <div class="assess-card" data-test="pss10">
+          <div class="assess-card-code">PSS-10</div>
+          <div class="assess-card-title">Mức độ căng thẳng</div>
+          <p class="assess-card-desc">
+            Bài đánh giá 10 câu đo cảm nhận căng thẳng trong cuộc sống tháng vừa qua.
+          </p>
+          <div class="assess-card-meta">
+            <span class="tag">10 câu</span><span class="tag">~3 phút</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+      <p class="card-title" style="margin-bottom:12px;">Lịch sử kết quả</p>
+      <div id="assessHistory"></div>
+    </div>
+
+    <div id="assessRunner" class="hidden"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/assess.js') }}"></script>
+{% endblock %}

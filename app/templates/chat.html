@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Trò chuyện{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="chat-wrap">
+  <div class="welcome" id="welcome">
+    <span class="eyebrow">Một không gian an toàn</span>
+    <h1>Chào bạn, mình ở đây để <em>lắng nghe</em>.</h1>
+    <p class="welcome-lead">
+      Mình là An — người bạn ảo được hỗ trợ bởi tài liệu chuyên môn. Hãy chia sẻ
+      điều đang khiến bạn lo lắng, mệt mỏi, hay chỉ đơn giản là cần ai đó nghe.
+    </p>
+    <div class="suggested">
+      <button class="suggested-btn" data-prompt="Dạo này mình hay mất ngủ và lo lắng, có cách nào để dễ ngủ hơn không?">Dạo này mình hay mất ngủ…</button>
+      <button class="suggested-btn" data-prompt="Làm sao để biết mình đang bị căng thẳng quá mức?">Căng thẳng thế nào là quá mức?</button>
+      <button class="suggested-btn" data-prompt="Mình muốn giúp một người bạn đang buồn chuyện gia đình">Mình muốn giúp một người bạn…</button>
+      <button class="suggested-btn" data-prompt="Trẻ vị thành niên thường có những vấn đề tâm lý nào cần lưu ý?">Sức khỏe tinh thần ở vị thành niên</button>
+    </div>
+    <p class="disclaimer-mini">
+      <strong>Lưu ý:</strong> An không phải bác sĩ. Trong khủng hoảng, hãy gọi
+      <strong>1800-599-920</strong> (Ngày Mai) hoặc <strong>111</strong>.
+    </p>
+  </div>
+
+  <div class="messages" id="messages"></div>
+
+  <div class="composer-wrap">
+    <form class="composer" id="composer" onsubmit="return false">
+      <textarea id="chatInput" rows="1" placeholder="Bạn muốn chia sẻ điều gì hôm nay?"></textarea>
+      <button class="send-btn" id="sendBtn" type="submit" aria-label="Gửi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </form>
+    <p class="composer-footer">
+      An có thể nhầm. Hãy tin vào cảm giác của bạn — và tìm gặp chuyên gia khi cần.
+      <a href="#" id="resetChatLink">Bắt đầu cuộc trò chuyện mới</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/chat.js') }}"></script>
+{% endblock %}

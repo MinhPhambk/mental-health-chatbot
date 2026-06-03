@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Tâm trạng{% endblock %}
+
+{% block content %}
+<div class="view active">
+  <div class="view-header">
+    <div>
+      <h1 class="view-title">Tâm trạng hôm nay</h1>
+      <p class="view-subtitle">Ghi lại cảm xúc của bạn để nhìn thấy bản thân rõ hơn theo thời gian.</p>
+    </div>
+  </div>
+  <div class="view-body narrow">
+    <div class="card">
+      <p class="card-title">Hôm nay bạn cảm thấy thế nào?</p>
+      <p class="card-desc">Chọn một biểu cảm gần với cảm xúc chung của bạn nhất.</p>
+      <div class="mood-picker" id="moodPicker">
+        <button class="mood-option" data-mood="1"><span class="mood-emoji">😞</span><span class="mood-label">Rất tệ</span></button>
+        <button class="mood-option" data-mood="2"><span class="mood-emoji">😕</span><span class="mood-label">Tệ</span></button>
+        <button class="mood-option" data-mood="3"><span class="mood-emoji">😐</span><span class="mood-label">Bình thường</span></button>
+        <button class="mood-option" data-mood="4"><span class="mood-emoji">🙂</span><span class="mood-label">Tốt</span></button>
+        <button class="mood-option" data-mood="5"><span class="mood-emoji">😊</span><span class="mood-label">Rất tốt</span></button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="moodNote">Ghi chú (tùy chọn)</label>
+        <textarea class="textarea" id="moodNote" rows="2" placeholder="Điều gì khiến bạn cảm thấy như vậy? Có sự kiện nào đáng nhớ trong ngày?"></textarea>
+      </div>
+      <button class="btn btn-primary" id="moodSaveBtn" disabled>Lưu lại tâm trạng</button>
+    </div>
+
+    <div class="mood-chart">
+      <p class="mood-chart-title">Hành trình 14 ngày qua</p>
+      <p class="mood-chart-sub" id="moodChartSub">Chưa có dữ liệu — hãy ghi lại tâm trạng đầu tiên.</p>
+      <svg class="mood-svg" id="moodSvg" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div>
+      <p class="card-title" style="margin-bottom:12px;">Lịch sử gần đây</p>
+      <div class="mood-log-list" id="moodLogList"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/mood.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}An toàn & Hỗ trợ{% endblock %}
+
+{% block content %}
+<div class="view active">
+  <div class="view-header">
+    <div>
+      <h1 class="view-title">An toàn & Hỗ trợ</h1>
+      <p class="view-subtitle">Kế hoạch an toàn cá nhân và các đường dây nóng đáng tin cậy.</p>
+    </div>
+  </div>
+  <div class="view-body">
+    <div class="banner banner-crisis">
+      <span class="banner-icon">🆘</span>
+      <div class="banner-text">
+        <strong>Đang trong khủng hoảng?</strong> Hãy gọi ngay
+        <a href="tel:1800599920" style="color: inherit; font-weight:600;">1800-599-920</a>
+        (Ngày Mai) hoặc <a href="tel:111" style="color: inherit; font-weight:600;">111</a>
+        (Bảo vệ Trẻ em). Bạn không đơn độc.
+      </div>
+    </div>
+
+    <p class="card-title" style="margin-bottom:8px;">Đường dây nóng tại Việt Nam</p>
+    <p class="card-desc" style="margin-bottom:14px;">Đã được kiểm chứng, hoạt động miễn phí và ẩn danh.</p>
+    <div id="hotlineList"></div>
+
+    <hr class="divider" />
+
+    <p class="card-title" style="margin-bottom:4px;">Kế hoạch an toàn của tôi</p>
+    <p class="card-desc">
+      Chuẩn bị sẵn các bước cụ thể khi bạn rơi vào khoảnh khắc khó khăn. Mọi thông tin
+      chỉ lưu trên trình duyệt của bạn — không gửi đi đâu cả.
+    </p>
+    <div id="safetyPlan"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/safety.js') }}"></script>
+{% endblock %}
