@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Góc thư giãn{% endblock %}
+
+{% block content %}
+<div class="view active">
+  <div class="view-header">
+    <div>
+      <h1 class="view-title">Góc thư giãn</h1>
+      <p class="view-subtitle">Chọn một khung âm thanh, nhắm mắt và hít thở. Dành cho bản thân vài phút bình yên.</p>
+    </div>
+  </div>
+  <div class="view-body narrow">
+
+    <div class="relax-hero">
+      <div class="relax-orb" id="relaxOrb" aria-hidden="true">
+        <span class="relax-orb-ring"></span>
+        <span class="relax-orb-ring r2"></span>
+        <span class="relax-orb-core"></span>
+      </div>
+      <div class="relax-now" id="relaxNow">Chưa phát âm thanh nào</div>
+      <div class="relax-timer" id="relaxTimer"></div>
+      <div class="relax-controls">
+        <button class="btn btn-primary" id="relax5min">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right:2px;"><path d="M8 5v14l11-7z"/></svg>
+          Nghe nhạc 5 phút
+        </button>
+        <button class="btn" id="relaxStop" disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="margin-right:2px;"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          Dừng
+        </button>
+      </div>
+      <div class="relax-vol">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/></svg>
+        <input type="range" id="relaxVol" min="0" max="100" value="60" aria-label="Âm lượng" />
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </div>
+    </div>
+
+    <div class="relax-grid" id="relaxGrid"></div>
+
+    <p class="text-mute text-sm text-center" style="margin-top:4px;">
+      Âm thanh được tạo trực tiếp trên trình duyệt — nghe được cả khi ngoại tuyến.
+    </p>
+
+    <div class="card" id="badgesPanel" style="margin-top:22px;"></div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/relax.js') }}"></script>
+{% endblock %}

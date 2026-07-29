@@ -1081,3 +1081,174 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
 .mt-12 { margin-top: 12px; }
 .mt-20 { margin-top: 20px; }
 .flex-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ============================================================
+   Bổ sung: Bằng chứng khoa học · Định nghĩa điểm · Huy hiệu · Góc thư giãn
+============================================================ */
+
+/* ---- Bằng chứng khoa học (trang Công cụ) ---- */
+.evidence-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 12px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 6px 11px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-dim);
+  border-radius: 999px;
+  transition: background .15s, transform .15s;
+}
+.evidence-link:hover { background: var(--accent-dim); transform: translateY(-1px); }
+.evidence-arrow { font-size: 11px; }
+
+/* ---- Định nghĩa mức điểm (trang Đánh giá) ---- */
+.score-legend { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.score-legend-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.score-legend-row.current {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.score-legend-range {
+  flex-shrink: 0; min-width: 52px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600;
+  color: var(--ink); padding-top: 1px;
+}
+.score-legend-body { display: flex; flex-direction: column; gap: 2px; }
+.score-legend-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.score-legend-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ---- Huy hiệu / Gamification ---- */
+.badges-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.badges-count {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+  color: var(--accent); background: var(--accent-bg);
+  border: 1px solid var(--accent-dim); border-radius: 999px; padding: 3px 10px;
+}
+.badges-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.badge-card {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px; border: 1px solid var(--line-soft); border-radius: var(--radius);
+  background: var(--surface-2); opacity: .72; transition: transform .15s, opacity .15s;
+}
+.badge-card.earned {
+  opacity: 1; background: var(--surface);
+  border-color: var(--accent-dim);
+  box-shadow: var(--shadow);
+}
+.badge-emoji {
+  font-size: 26px; line-height: 1; width: 46px; height: 46px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-2); border-radius: 12px; filter: grayscale(1); opacity: .55;
+}
+.badge-card.earned .badge-emoji { filter: none; opacity: 1; background: var(--accent-bg); }
+.badge-info { flex: 1; min-width: 0; }
+.badge-title { font-size: 13.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.badge-check { color: var(--good); font-weight: 700; }
+.badge-desc { font-size: 11.5px; color: var(--ink-mute); margin: 2px 0 8px; }
+.badge-bar { height: 6px; background: var(--bg-2); border-radius: 999px; overflow: hidden; }
+.badge-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .4s ease; }
+.badge-card.earned .badge-bar-fill { background: var(--good); }
+.badge-prog { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-mute); margin-top: 5px; }
+
+/* ---- Góc thư giãn ---- */
+.relax-hero {
+  background: linear-gradient(160deg, var(--side-bg) 0%, var(--side-bg-2) 100%);
+  border-radius: calc(var(--radius) + 4px);
+  padding: 30px 24px 24px;
+  text-align: center; color: var(--side-fg);
+  box-shadow: var(--shadow);
+}
+.relax-viz { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: 56px; margin-bottom: 16px; }
+.relax-viz span {
+  width: 5px; height: 10px; border-radius: 3px;
+  background: var(--accent-2); opacity: .55;
+}
+.relax-viz.playing span { animation: relaxBar 1.1s ease-in-out infinite; opacity: .9; }
+.relax-viz.playing span:nth-child(2n) { animation-duration: .8s; }
+.relax-viz.playing span:nth-child(3n) { animation-duration: 1.4s; }
+.relax-viz.playing span:nth-child(4n) { animation-duration: .95s; }
+@keyframes relaxBar { 0%,100% { height: 8px; } 50% { height: 48px; } }
+.relax-now { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.relax-timer { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent-dim); min-height: 18px; margin-bottom: 12px; }
+.relax-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.relax-vol { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 18px; opacity: .85; }
+.relax-vol input[type="range"] { width: 180px; accent-color: var(--accent-2); }
+
+.relax-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+.relax-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  padding: 18px 12px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.relax-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.relax-card.active { border-color: var(--accent); background: var(--accent-bg); box-shadow: var(--shadow); }
+.relax-card-icon { font-size: 30px; line-height: 1; margin-bottom: 4px; }
+.relax-card.active .relax-card-icon { animation: relaxPulse 1.6s ease-in-out infinite; }
+@keyframes relaxPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.relax-card-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.relax-card-desc { font-size: 11px; color: var(--ink-mute); line-height: 1.4; }
+
+@media (max-width: 560px) {
+  .badges-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Góc thư giãn · bản làm đẹp (override) ---- */
+.relax-hero { padding: 34px 24px 26px; }
+
+.relax-orb {
+  position: relative; width: 128px; height: 128px;
+  margin: 4px auto 20px; display: flex; align-items: center; justify-content: center;
+}
+.relax-orb-core {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #E7C4AD 0%, var(--accent-2) 42%, var(--accent) 72%, #8a3f28 100%);
+  box-shadow: 0 12px 34px -8px rgba(184,92,62,.7),
+              inset 0 -6px 16px rgba(0,0,0,.28),
+              inset 0 6px 14px rgba(255,255,255,.18);
+  animation: orbBreath 6s ease-in-out infinite;
+}
+.relax-orb-ring {
+  position: absolute; width: 96px; height: 96px; border-radius: 50%;
+  border: 1px solid rgba(224,180,155,.5); opacity: 0;
+}
+.relax-orb.playing .relax-orb-core { animation-duration: 3.4s; }
+.relax-orb.playing .relax-orb-ring { animation: orbRing 3.4s ease-out infinite; }
+.relax-orb.playing .relax-orb-ring.r2 { animation-delay: 1.7s; }
+@keyframes orbBreath { 0%,100% { transform: scale(.9); } 50% { transform: scale(1.05); } }
+@keyframes orbRing { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+
+.relax-controls .btn { display: inline-flex; align-items: center; gap: 6px; }
+.relax-controls .btn svg { display: block; }
+.relax-vol svg { color: var(--side-fg-mute); flex-shrink: 0; }
+.relax-vol input[type="range"] { width: 190px; }
+
+.relax-card { padding: 20px 12px 16px; gap: 6px; }
+.relax-card-disc {
+  width: 54px; height: 54px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 6px; transition: transform .18s;
+}
+.relax-card-disc svg { width: 26px; height: 26px; }
+.relax-card:hover .relax-card-disc { transform: translateY(-1px); }
+.relax-card.active .relax-card-disc { transform: scale(1.08); }
+.tint-music      { background: var(--accent-bg); color: var(--accent); }
+.tint-rain       { background: #DEE7F1; color: #5B7A99; }
+.tint-ocean      { background: #D3E7E3; color: #4E8A80; }
+.tint-forest     { background: #DEE8CF; color: #6B8E5C; }
+.tint-whitenoise { background: #E6E3DB; color: #8C928C; }
+
+/* ---- Huy hiệu · icon SVG (override emoji) ---- */
+.badge-emoji svg { width: 24px; height: 24px; }
+.badge-emoji { color: var(--ink-faint); }
+.badge-card.earned .badge-emoji { color: var(--accent); }
+.badges-medal { color: var(--accent); display: inline-flex; }
+.badges-medal svg { width: 18px; height: 18px; }

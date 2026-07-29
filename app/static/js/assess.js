@@ -229,6 +229,24 @@ const Assess = {
       ` : ''}
 
       <div class="card-soft">
+        <p class="card-title">Định nghĩa các mức điểm</p>
+        <p class="card-desc">Thang ${App.escapeHtml(test.name)} — mức của bạn được tô đậm.</p>
+        <div class="score-legend">
+          ${test.levels.map((lv, i) => {
+            const min = i === 0 ? 0 : test.levels[i - 1].max + 1;
+            return `
+              <div class="score-legend-row ${i === levelIdx ? 'current' : ''}">
+                <span class="score-legend-range">${min}–${lv.max}</span>
+                <div class="score-legend-body">
+                  <span class="score-legend-name">${App.escapeHtml(lv.name)}</span>
+                  <span class="score-legend-desc">${App.escapeHtml(lv.desc)}</span>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card-soft">
         <p class="card-title">Bước tiếp theo bạn có thể làm</p>
         <ul style="margin: 8px 0 0 20px; font-size: 14px; color: var(--ink-soft); line-height: 1.7;">
           <li>Ghi lại kết quả này để theo dõi diễn biến qua thời gian.</li>

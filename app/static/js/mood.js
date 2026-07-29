@@ -34,14 +34,20 @@ const Mood = {
 
   save() {
     if (!this.selected) return;
+    const note = this.$note.value.trim();
     const logs = Store.get('mood.logs', []);
     logs.push({
       id: Date.now(),
       level: this.selected,
-      note: this.$note.value.trim(),
+      note: note,
       at: new Date().toISOString(),
     });
     Store.set('mood.logs', logs);
+
+    // Huy hiệu: Mood Check (suy ra từ mood.logs) + nhật ký nếu có ghi chú
+    if (typeof Badges !== 'undefined') {
+      if (note) Badges.log('journal'); else Badges.renderAll();
+    }
 
     this.$picker.querySelectorAll('.mood-option').forEach(o => o.classList.remove('selected'));
     this.$note.value = '';

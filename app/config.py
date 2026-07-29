@@ -38,11 +38,17 @@ PORT = int(os.getenv("PORT", "8000"))
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*").split(",")
 
 # ============ Auth ============
-# HTTP Basic Auth — chặn truy cập khi deploy public.
+# Form đăng nhập + cookie phiên có chữ ký (thay cho HTTP Basic Auth).
 # Đặt AUTH_ENABLED=false để tắt khi dev local.
 AUTH_ENABLED = os.getenv("AUTH_ENABLED", "true").lower() == "true"
 AUTH_USERNAME = os.getenv("AUTH_USERNAME", "user")
 AUTH_PASSWORD = os.getenv("AUTH_PASSWORD", "user123")
+
+# Khoá ký cookie phiên. Nên đặt SESSION_SECRET riêng ở production; mặc định suy
+# ra từ mật khẩu để cookie vẫn ổn định qua các lần khởi động lại.
+SESSION_SECRET = os.getenv("SESSION_SECRET") or ("an-yen-secret::" + AUTH_PASSWORD)
+SESSION_COOKIE = "ay_session"
+SESSION_MAX_AGE = int(os.getenv("SESSION_MAX_AGE", str(60 * 60 * 24 * 7)))  # 7 ngày
 
 # ============ Safety ============
 # Bật/tắt module phát hiện khủng hoảng. Luôn bật ở production.

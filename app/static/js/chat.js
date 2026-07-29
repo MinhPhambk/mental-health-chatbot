@@ -68,6 +68,7 @@ const Chat = {
     this.conversation.push(userMsg);
     this.renderMsg(userMsg);
     this.save();
+    if (typeof Badges !== 'undefined') Badges.log('chat');
 
     const el = this.renderMsg({ role: 'assistant', content: '' }, true);
     const body = el.querySelector('.msg-body');

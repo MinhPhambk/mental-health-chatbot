@@ -16,16 +16,23 @@ Phân chia rõ ràng:
 
 import asyncio
 import base64
+import hashlib
+import hmac
 import json
 import logging
 import secrets
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import List, Optional
 
+from urllib.parse import parse_qs
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, HTMLResponse, Response
+from fastapi.responses import (
+    StreamingResponse, HTMLResponse, Response, RedirectResponse, JSONResponse,
+)
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
@@ -92,33 +99,68 @@ app.add_middleware(
 
 
 # =============================================================
-# HTTP Basic Auth middleware
-# Chặn toàn bộ truy cập (cả UI lẫn API) khi AUTH_ENABLED=true.
-# Browser sẽ tự popup hỏi user/password lần đầu, sau đó nhớ cho session.
+# Form login + signed session cookie (thay cho HTTP Basic Auth)
+# Chặn toàn bộ truy cập (UI + API) khi AUTH_ENABLED=true, trừ trang /login,
+# /logout và tài nguyên tĩnh. Chưa đăng nhập: trang HTML -> redirect /login,
+# API -> 401 JSON.
 # =============================================================
+# Đường dẫn không cần đăng nhập
+_PUBLIC_PATHS = ("/login", "/logout", "/static", "/favicon.ico", "/api/health")
+
+
+def _b64e(b: bytes) -> str:
+    return base64.urlsafe_b64encode(b).decode().rstrip("=")
+
+
+def _b64d(s: str) -> bytes:
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
+def _sign(payload: str) -> str:
+    sig = hmac.new(config.SESSION_SECRET.encode(), payload.encode(),
+                   hashlib.sha256).digest()
+    return _b64e(sig)
+
+
+def _make_session_token(username: str) -> str:
+    payload = _b64e(json.dumps({"u": username, "t": int(time.time())},
+                               separators=(",", ":")).encode())
+    return f"{payload}.{_sign(payload)}"
+
+
+def _session_valid(request: Request) -> bool:
+    token = request.cookies.get(config.SESSION_COOKIE)
+    if not token or "." not in token:
+        return False
+    payload, _, sig = token.partition(".")
+    if not hmac.compare_digest(sig, _sign(payload)):
+        return False
+    try:
+        data = json.loads(_b64d(payload))
+        return (time.time() - float(data.get("t", 0))) < config.SESSION_MAX_AGE
+    except Exception:
+        return False
+
+
+def _set_session_cookie(resp: Response, username: str) -> None:
+    resp.set_cookie(
+        config.SESSION_COOKIE, _make_session_token(username),
+        max_age=config.SESSION_MAX_AGE, httponly=True, samesite="lax",
+    )
+
+
 @app.middleware("http")
-async def basic_auth_middleware(request: Request, call_next):
+async def auth_middleware(request: Request, call_next):
     if not config.AUTH_ENABLED:
         return await call_next(request)
 
-    auth_header = request.headers.get("Authorization", "")
-    if auth_header.startswith("Basic "):
-        try:
-            decoded = base64.b64decode(auth_header[6:]).decode("utf-8")
-            username, _, password = decoded.partition(":")
-            # Constant-time compare để tránh timing attack
-            user_ok = secrets.compare_digest(username, config.AUTH_USERNAME)
-            pass_ok = secrets.compare_digest(password, config.AUTH_PASSWORD)
-            if user_ok and pass_ok:
-                return await call_next(request)
-        except Exception:
-            pass
+    path = request.url.path
+    if path.startswith(_PUBLIC_PATHS) or _session_valid(request):
+        return await call_next(request)
 
-    return Response(
-        content="Cần đăng nhập để truy cập An Yên.",
-        status_code=401,
-        headers={"WWW-Authenticate": 'Basic realm="An Yen"'},
-    )
+    if path.startswith("/api"):
+        return JSONResponse({"detail": "Cần đăng nhập"}, status_code=401)
+    return RedirectResponse(url="/login", status_code=302)
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
@@ -145,6 +187,7 @@ PAGES = [
     {"key": "mood",   "path": "/mood",    "title": "Tâm trạng"},
     {"key": "assess", "path": "/assess",  "title": "Đánh giá"},
     {"key": "tools",  "path": "/tools",   "title": "Công cụ"},
+    {"key": "relax",  "path": "/relax",   "title": "Góc thư giãn"},
     {"key": "safety", "path": "/safety",  "title": "An toàn & Hỗ trợ"},
 ]
 
@@ -178,10 +221,53 @@ async def page_tools(request: Request):
         request=request, name="tools.html", context=_page_context("tools"))
 
 
+@app.get("/relax", response_class=HTMLResponse)
+async def page_relax(request: Request):
+    return templates.TemplateResponse(
+        request=request, name="relax.html", context=_page_context("relax"))
+
+
 @app.get("/safety", response_class=HTMLResponse)
 async def page_safety(request: Request):
     return templates.TemplateResponse(
         request=request, name="safety.html", context=_page_context("safety"))
+
+
+# =============================================================
+# Auth pages
+# =============================================================
+@app.get("/login", response_class=HTMLResponse)
+async def page_login(request: Request):
+    # Đã đăng nhập rồi thì vào thẳng app
+    if not config.AUTH_ENABLED or _session_valid(request):
+        return RedirectResponse(url="/", status_code=302)
+    return templates.TemplateResponse(
+        request=request, name="login.html", context={"error": None})
+
+
+@app.post("/login", response_class=HTMLResponse)
+async def do_login(request: Request):
+    # Parse form urlencoded bằng stdlib để không phụ thuộc python-multipart.
+    body = (await request.body()).decode("utf-8", "ignore")
+    form = parse_qs(body)
+    username = (form.get("username") or [""])[0]
+    password = (form.get("password") or [""])[0]
+    user_ok = secrets.compare_digest(username, config.AUTH_USERNAME)
+    pass_ok = secrets.compare_digest(password, config.AUTH_PASSWORD)
+    if user_ok and pass_ok:
+        resp = RedirectResponse(url="/", status_code=302)
+        _set_session_cookie(resp, username)
+        return resp
+    return templates.TemplateResponse(
+        request=request, name="login.html",
+        context={"error": "Sai tên đăng nhập hoặc mật khẩu."}, status_code=401)
+
+
+@app.get("/logout")
+async def do_logout():
+    resp = RedirectResponse(url="/login", status_code=302)
+    resp.delete_cookie(config.SESSION_COOKIE)
+    return resp
 
 
 # =============================================================

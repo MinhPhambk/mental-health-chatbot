@@ -6,6 +6,20 @@
 const Tools = {
   breathTimer: null,
 
+  // Bằng chứng khoa học cho từng công cụ
+  EVIDENCE: {
+    breath478: 'https://pubmed.ncbi.nlm.nih.gov/36480101/',
+    boxbreath: 'https://www.verywellhealth.com/box-breathing-8423967',
+    grounding: 'https://therapist.com/disorders/anxiety/grounding-techniques-for-anxiety/',
+    cbt: 'https://arxiv.org/abs/2603.03862',
+  },
+
+  evidenceHtml(url) {
+    if (!url) return '';
+    return `<a class="evidence-link" href="${url}" target="_blank" rel="noopener">
+      📚 Bằng chứng khoa học <span class="evidence-arrow">↗</span></a>`;
+  },
+
   init() {
     document.querySelectorAll('.tool-card').forEach(card => {
       card.addEventListener('click', () => this.openTool(card.dataset.tool));
@@ -28,18 +42,18 @@ const Tools = {
       { phase: 'in',   text: 'Hít vào bằng mũi', sec: 4 },
       { phase: 'hold', text: 'Giữ hơi',          sec: 7 },
       { phase: 'out',  text: 'Thở ra bằng miệng', sec: 8 },
-    ]);
+    ], this.EVIDENCE.breath478);
     else if (toolId === 'boxbreath') this.renderBreath(runner, 'Thở hình hộp 4–4–4–4', [
       { phase: 'in',   text: 'Hít vào',  sec: 4 },
       { phase: 'hold', text: 'Giữ hơi',  sec: 4 },
       { phase: 'out',  text: 'Thở ra',   sec: 4 },
       { phase: 'hold', text: 'Giữ trống', sec: 4 },
-    ]);
+    ], this.EVIDENCE.boxbreath);
     else if (toolId === 'grounding') this.renderGrounding(runner);
     else if (toolId === 'cbt') this.renderCBT(runner);
   },
 
-  renderBreath(runner, title, cycle) {
+  renderBreath(runner, title, cycle, evidenceUrl) {
     runner.innerHTML = `
       <button class="btn btn-ghost" id="toolBack" style="margin-bottom:14px;">← Quay lại</button>
       <div class="card-soft">
@@ -48,6 +62,7 @@ const Tools = {
           Ngồi thoải mái, lưng thẳng. Đặt tay lên bụng. Đi theo nhịp của vòng tròn dưới đây
           trong 3–5 chu kỳ.
         </p>
+        ${this.evidenceHtml(evidenceUrl)}
       </div>
       <div class="breath-stage">
         <div class="breath-circle" id="breathCircle">
@@ -85,6 +100,7 @@ const Tools = {
       if (running) return;
       running = true; idx = 0; cycleCount = 1;
       $count.textContent = 'Chu kỳ 1';
+      Badges.log('relax');
       tick();
     });
     document.getElementById('breathStop').addEventListener('click', () => {
@@ -95,6 +111,7 @@ const Tools = {
   },
 
   renderGrounding(runner) {
+    Badges.log('relax');
     const steps = [
       { n: 5, sense: 'NHÌN', title: '5 thứ bạn có thể nhìn thấy', hint: 'Quan sát xung quanh và gọi tên 5 vật. Nhỏ cũng được — một vết nứt trên tường, hạt bụi trong ánh sáng.' },
       { n: 4, sense: 'NGHE', title: '4 âm thanh bạn có thể nghe', hint: 'Lắng nghe có chủ ý. Tiếng quạt, tiếng xe ngoài đường, hơi thở của chính bạn.' },
@@ -110,6 +127,7 @@ const Tools = {
           Khi cảm thấy lo âu hoặc choáng ngợp, bài tập này giúp bạn quay về với hiện tại
           bằng 5 giác quan. Hít một hơi sâu trước khi bắt đầu nhé.
         </p>
+        ${this.evidenceHtml(this.EVIDENCE.grounding)}
       </div>
       ${steps.map(s => `
         <div class="grounding-step">
@@ -140,6 +158,7 @@ const Tools = {
           Khi một suy nghĩ tiêu cực đang khiến bạn khó chịu, đi qua 7 bước dưới đây có thể
           giúp bạn nhìn nó cân bằng hơn. Bản nháp được tự lưu trên trình duyệt.
         </p>
+        ${this.evidenceHtml(this.EVIDENCE.cbt)}
       </div>
 
       <div class="cbt-step">
@@ -219,6 +238,7 @@ const Tools = {
       records.push({ id: Date.now(), at: new Date().toISOString(), ...state });
       Store.set('cbt.records', records);
       Store.remove('cbt.draft');
+      Badges.log('journal');
       alert('Đã lưu ghi chép. Cảm ơn bạn đã dành thời gian cho bản thân. 💙');
       this.renderHome();
     });
